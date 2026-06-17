@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    function createsOwnData() {
+      return signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /usuarios/{userId} {
+      allow create: if signedIn() && userId == request.auth.uid;
+      allow read, update, delete: if signedIn() && userId == request.auth.uid;
+    }
+
+    match /disciplinas/{docId} {
+      allow create: if createsOwnData();
+      allow read, update, delete: if isOwner();
+    }
+
+    match /tarefas/{docId} {
+      allow create: if createsOwnData();
+      allow read, update, delete: if isOwner();
+    }
+
+    match /provas/{docId} {
+      allow create: if createsOwnData();
+      allow read, update, delete: if isOwner();
+    }
+
+    match /materiais/{docId} {
+      allow create: if createsOwnData();
+      allow read, update, delete: if isOwner();
+    }
+  }
+}

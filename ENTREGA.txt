@@ -1,0 +1,14 @@
+Nome completo dos alunos:
+- 
+
+Codigo de matricula dos alunos:
+- 
+
+Endereco de publicacao do App no Firebase Hosting:
+https://estudamais-d15e7.web.app
+
+Link para o repositorio publico no GitHub:
+https://github.com/SEU_USUARIO/estudamais
+
+Link para o video:
+https://
